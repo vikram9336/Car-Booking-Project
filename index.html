@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cab Booking Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+  <!-- Under <body> -->
+<div class="urgent-banner">
+  🚗 New Offer: Book now and get 10% OFF this week only! 🔥
+</div>
+  <div class="container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <h2>CAR BOOKING APP</h2>
+      <ul>
+        <li>📅 Book Trip</li>
+        <li>🕑 Upcoming</li>
+        <li>🚗 Ongoing</li>
+        <li>✅ Completed</li>
+        <li>📄 Invoices</li>
+      </ul>
+
+      
+    </aside>
+
+    <!-- Main Dashboard Area -->
+    <main class="main-content">
+    
+
+
+      <!-- Booking Form -->
+      <section class="booking-form">
+        <h2>Place a New Booking</h2>
+        <form id="bookingForm">
+          <input type="text" placeholder="Guest Name" name="guestName" required />
+          <input type="number" placeholder="No of Passengers" name="passengers" required />
+          <input type="email" placeholder="Email ID" name="email" required />
+          <input type="tel" placeholder="Mobile Number" name="mobile" required />
+          <input type="text" placeholder="Address" name="address" required />
+          <input type="text" placeholder="Pickup Location" name="pickup" required />
+          <input type="text" placeholder="Drop-off Location" name="dropoff" required />
+          
+          <select name="tripType" required>
+            <option value="">Trip Type</option>
+            <option>Local</option>
+            <option>Outstation</option>
+          </select>
+          
+          <input type="datetime-local" name="tripDateTime" required />
+          
+          <select name="vehicleType" required>
+            <option value="">Vehicle Type</option>
+            <option>Sedan</option>
+            <option>Hatchback</option>
+            <option>SUV</option>
+            <option>Luxury</option>
+          </select>
+
+          <select name="vendor" required>
+            <option value="">Select Vendor</option>
+            <option>Vendor A</option>
+            <option>Vendor B</option>
+          </select>
+
+          <button type="submit">Submit Booking</button>
+        </form>
+      </section>
+
+      <!-- Upcoming Bookings -->
+      <section class="booking-lists">
+        <h2>Upcoming Bookings</h2>
+        <div id="upcomingList"></div>
+      </section>
+      <!-- Customer Reviews -->
+<section class="reviews-section">
+  <h2>What Our Customers Say</h2>
+  <div class="reviews-container">
+    <div class="review-card">
+      <p class="review-text">"The booking process was super easy and the driver was polite and punctual!"</p>
+      <p class="review-author">– Ramesh P.</p>
+    </div>
+    <div class="review-card">
+      <p class="review-text">"Clean car, friendly service, and reasonable rates. Will book again!"</p>
+      <p class="review-author">– Priya K.</p>
+    </div>
+    <div class="review-card">
+      <p class="review-text">"CorpCabs made my travel stress-free. Great coordination from start to finish."</p>
+      <p class="review-author">– Anil S.</p>
+    </div>
+  </div>
+</section>
+  <!-- What's New Section -->
+<section class="whatsnew-section">
+  <h2>What's new?</h2>
+  <p class="whatsnew-intro">
+    Find all the latest and interesting news about CorpCabs here!
+  </p>
+  <div class="whatsnew-cards">
+    <div class="whatsnew-card">
+      <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80"
+           alt="Travel with confidence" />
+      <h3>Enjoy the best travel experience</h3>
+      <ul>
+        <li>“Safety Program”, our #1 commitment</li>
+        <li>“Zero contact” policy</li>
+        <li>Stringent cleaning and disinfection</li>
+      </ul>
+      <a href="#" class="whatsnew-link">Learn more</a>
+    </div>
+    <div class="whatsnew-card">
+      <img src="https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=600&q=80"
+           alt="Car sharing" />
+      <h3>Hire by the hour with Ubeeqo</h3>
+      <p>
+        Book our vehicles on demand, from an hour to several days, with fuel and insurance included.
+      </p>
+      <a href="#" class="whatsnew-link">Read +</a>
+    </div>
+    <div class="whatsnew-card">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80"
+           alt="India holiday" />
+      <h3>Where are you going to spend your holidays in the India?</h3>
+      <p>
+        Discover our top destinations in the India for your next break and enjoy travel with family or friends.
+      </p>
+      <a href="#" class="whatsnew-link">Read +</a>
+    </div>
+  </div>
+</section>
+
+
+</section>
+
+
+    </main>
+  </div>
+
+  <script>
+    // Load existing bookings from localStorage
+    function loadBookings() {
+      const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+      const list = document.getElementById("upcomingList");
+      list.innerHTML = "";
+
+      bookings.forEach((booking, index) => {
+        const card = document.createElement("div");
+        card.classList.add("booking-card");
+        card.innerHTML = `
+          <p><strong>Guest:</strong> ${booking.guestName}</p>
+          <p><strong>Trip:</strong> ${booking.tripType} - ${booking.tripDateTime}</p>
+          <p><strong>Status:</strong> Upcoming</p>
+          <button onclick="cancelBooking(${index})" class="cancel-btn">Cancel</button>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    // Cancel booking
+    function cancelBooking(index) {
+      let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+      bookings.splice(index, 1);
+      localStorage.setItem("bookings", JSON.stringify(bookings));
+      loadBookings();
+    }
+
+    // Handle form submission
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const formData = new FormData(e.target);
+      const booking = {};
+      formData.forEach((value, key) => booking[key] = value);
+
+      let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+      bookings.push(booking);
+      localStorage.setItem("bookings", JSON.stringify(bookings));
+
+      e.target.reset();
+      loadBookings();
+    });
+    
+
+    // Load on page start
+    loadBookings();
+  </script>
+<!---------- Chatbot Widget --------->
+<div id="chatbot ">
+  <div id="chat-header">💬 Ask CorpCabs Assistant</div>
+  <div id="chat-body"></div>
+  <div id="chat-input-area">
+    <input type="text" id="chat-input" placeholder="Type your question..." />
+    <button id="chat-send">Send</button>
+  </div>
+</div>
+   
+<style>
+  #chatbot {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 320px;
+    height: 400px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    font-family: Inter, sans-serif;
+    overflow: hidden;
+    z-index: 1000;
+  }
+  #chat-header {
+    background: #222;
+    color: #fff;
+    padding: 10px;
+    font-weight: bold;
+    text-align: center;
+  }
+  #chat-body {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    font-size: 14px;
+  }
+  .message { margin: 5px 0; padding: 8px; border-radius: 8px; max-width: 80%; }
+  .user { background: #007bff; color: #fff; margin-left: auto; }
+  .bot { background: #f1f1f1; color: #000; margin-right: auto; }
+  #chat-input-area {
+    display: flex;
+    border-top: 1px solid #ddd;
+  }
+  #chat-input {
+    flex: 1;
+    border: none;
+    padding: 10px;
+    font-size: 14px;
+  }
+  #chat-send {
+    border: none;
+    background: #007bff;
+    color: #fff;
+    padding: 0 15px;
+    cursor: pointer;
+  }
+</style>
+<script>
+  const chatBody = document.getElementById("chat-body");
+  const chatInput = document.getElementById("chat-input");
+  const sendBtn = document.getElementById("chat-send");
+
+  function addMessage(text, sender) {
+    const msg = document.createElement("div");
+    msg.classList.add("message", sender);
+    msg.innerText = text;
+    chatBody.appendChild(msg);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+
+  async function getBotResponse(userMessage) {
+    addMessage(userMessage, "user");
+
+    try {
+      // Call AI API (OpenAI / your backend)
+      const res = await fetch("http://localhost:5000/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: userMessage })
+      });
+
+      const data = await res.json();
+      addMessage(data.reply, "bot");
+    } catch (err) {
+      addMessage("⚠️ Sorry, I couldn’t connect. Please try again later.", "bot");
+    }
+  }
+
+  sendBtn.addEventListener("click", () => {
+    if (chatInput.value.trim() !== "") {
+      getBotResponse(chatInput.value.trim());
+      chatInput.value = "";
+    }
+  });
+
+  chatInput.addEventListener("keypress", (e) => {
+    if (e.key === "Enter" && chatInput.value.trim() !== "") {
+      getBotResponse(chatInput.value.trim());
+      chatInput.value = "";
+    }
+  });
+</script>
+</body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CorpCabs - Modern Booking Dashboard</title>
+  
+  <!-- Preconnect to external resources -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<section class="review-form-section">
+  <h2>Share Your Experience</h2>
+  <form id="starReviewForm">
+    <input type="text" name="name" placeholder="Your Name" required />
+    <div class="star-rating">
+      <!-- Star inputs (hidden) and labels for stars -->
+      <input type="radio" id="star5" name="rating" value="5" /><label for="star5" title="5 stars">★</label>
+      <input type="radio" id="star4" name="rating" value="4" /><label for="star4" title="4 stars">★</label>
+      <input type="radio" id="star3" name="rating" value="3" /><label for="star3" title="3 stars">★</label>
+      <input type="radio" id="star2" name="rating" value="2" /><label for="star2" title="2 stars">★</label>
+      <input type="radio" id="star1" name="rating" value="1" /><label for="star1" title="1 star">★</label>
+    </div>
+    <textarea name="review" placeholder="Write your review..." required></textarea>
+    <button type="submit">Submit Review</button>
+  </form>
+
+  <!-- Container where submitted reviews will be shown -->
+  <div id="submittedReviews"></div>
+</section>
+<title>Customer Help Centre - corpcabs</title>
+</head>
+<body>
+
+<div class="help-centre">
+    <h1>Customer Help Centre</h1>
+
+    <details>
+        <summary>How do I book a cab ride?</summary>
+        <p>You can book a cab ride on our mobile app or by visiting corpcabs.in. Simply enter your pickup and drop-off locations, select the date and time, choose the cab that fits your needs, and confirm your booking. Some rides are instant, while others may require approval from the driver.</p>
+    </details>
+
+    <details>
+        <summary>How do I publish a cab ride?</summary>
+        <p>Offering a cab ride with corpcabs is simple. If you're an approved driver, log in to your corpcabs account, click "Publish a Ride", and fill in the route, date, time, and available seats. Your ride will be shown to eligible passengers for booking.</p>
+    </details>
+
+    <details>
+        <summary>How do I cancel my cab ride?</summary>
+        <p>If your plans change, you can cancel your booking anytime from the "My Rides" section of our app or website. The sooner you cancel, the easier it is for the driver and other passengers to adjust.</p>
+    </details>
+
+    <details>
+        <summary>What are the benefits of travelling by corpcabs?</summary>
+        <p>Travelling with corpcabs offers multiple benefits: it's economical, eco-friendly, and safe. Enjoy comfortable rides with verified drivers, streamlined corporate billing, and dedicated customer support for businesses and employees.</p>
+    </details>
+
+    <details>
+        <summary>How much does a cab ride cost?</summary>
+        <p>Cab fares depend on factors such as distance, time of booking, and vehicle type. All prices are shown before you confirm your booking, so you can easily compare and choose the ride that suits your budget.</p>
+    </details>
+
+    <details>
+        <summary>How do I start using corpcabs?</summary>
+        <p>Getting started with corpcabs is easy and free! Create your account using your company email, fill in your profile details, and you’re ready to start booking or publishing rides. For corporate accounts, reach out to our sales team for tailored solutions.</p>
+    </details>
+</div>
+
+
+  <!-- Where reviews will be shown -->
+  <div id="submittedReviews"></div>
+</section>
+<script>
+function loadReviews() {
+  let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+  const reviewsContainer = document.getElementById('submittedReviews');
+  reviewsContainer.innerHTML = "";
+
+  reviews.forEach(r => {
+    let reviewHTML = `
+      <div class="review-card">
+        <div class="stars">${'&#9733;'.repeat(r.rating)}<span style="color:#ddd;">${'&#9733;'.repeat(5-r.rating)}</span></div>
+        <strong>${r.name}</strong>
+        <div>${r.text}</div>
+      </div>
+    `;
+    reviewsContainer.innerHTML += reviewHTML;
+  });
+}
+
+document.getElementById('starReviewForm').addEventListener('submit', function(e){
+  e.preventDefault();
+
+  let rating = document.querySelector('input[name="rating"]:checked');
+  let reviewText = this.review.value.trim();
+  let reviewerName = this.name.value.trim();
+
+  if (!rating) {
+    alert('Please select a star rating!');
+    return;
+  }
+
+  let ratingValue = +rating.value;
+
+  // Get existing reviews
+  let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+
+  // Add new review
+  reviews.unshift({
+    name: reviewerName,
+    rating: ratingValue,
+    text: reviewText
+  });
+
+  // Save back to localStorage
+  localStorage.setItem("reviews", JSON.stringify(reviews));
+
+  // Reload reviews list
+  loadReviews();
+
+  // Reset form
+  this.reset();
+});
+
+// Load reviews on page start
+loadReviews();
+</script>
+<footer class="footer-section">
+  <div class="footer-container">
+    <div class="footer-column">
+      <h4>COMPANY</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Investor Relations</a></li>
+        <li><a href="#">Media Coverage</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Refunds</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>SERVICES</h4>
+      <ul>
+        <li><a href="#">Local Car Rentals</a></li>
+        <li><a href="#">Outstation Taxi</a></li>
+        <li><a href="#">One way cabs</a></li>
+        <li><a href="#">Corporate Car Rental</a></li>
+        <li><a href="#">Airport Taxi</a></li>
+        <li><a href="#">Tempo Travellers and Minibuses</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>GET IN TOUCH</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Travel Agent</a></li>
+        <li><a href="#">Sitemap</a></li>
+        <li><a href="#">XML Sitemap</a></li>
+      </ul>
+    
+    </div>
+    </div>
+  <div class="footer-bottom">
+    © Copyright CorpCabs.
+  </div>
+</footer>
+        </body>
+</html>
